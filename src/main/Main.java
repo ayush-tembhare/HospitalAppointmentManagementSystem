@@ -2,12 +2,12 @@ package main;
 
 import java.util.Scanner;
 
-import patient.PatientOperations;
+import service.PatientOperations;
 
 public class Main {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
-
+		PatientOperations patientOps = new PatientOperations();
 		System.out.println("Enter Start for Start the Application");
 		boolean power = true;
 		while (power == true) {
@@ -17,7 +17,7 @@ public class Main {
 			System.out.println("Enter 4 for Validate mobile num & age  ");
 
 			int ops = sc.nextInt();
-			PatientOperations patientOps = new PatientOperations();
+
 			switch (ops) {
 
 			case 1:

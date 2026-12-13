@@ -1,6 +1,4 @@
-package patient;
-
-import persons.Person;
+package model;
 
 public class Patient extends Person {
 	private static int idCounter = 100;

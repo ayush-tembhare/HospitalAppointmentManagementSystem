@@ -1,4 +1,6 @@
-package patient;
+package service;
+
+import model.Patient;
 
 public class PatientOperations {
 
