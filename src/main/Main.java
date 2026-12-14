@@ -3,18 +3,23 @@ package main;
 import java.util.Scanner;
 
 import exception.PatientNotFoundException;
+import service.DoctorOperations;
 import service.PatientOperations;
 
 public class Main {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		PatientOperations patientOps = new PatientOperations();
+		DoctorOperations drOps = new DoctorOperations();
 		System.out.println("Application Started");
 		boolean power = true;
 		while (power == true) {
 			System.out.println("Enter 1 for Patient Registration");
 			System.out.println("Enter 2 for Patient Display Patient ");
 			System.out.println("Enter 3 for Searcch Patient");
+			System.out.println("Enter 4 for Display All Doctors");
+			System.out.println("Enter 5 for Search Doctors ID");
+			System.out.println("Enter 6 for Search Doctors Specialization");
 
 			int ops = sc.nextInt();
 
@@ -61,6 +66,22 @@ public class Main {
 				}
 				break;
 
+			case 4:
+				System.out.println("All Doctors");
+				drOps.displayAllDoctors();
+				break;
+			case 5:
+				System.out.println("Enter dr ID");
+				int drsearchId = sc.nextInt();
+				sc.nextLine();
+				drOps.searchByDrId(drsearchId);
+				break;
+			case 6:
+				sc.nextLine();
+				System.out.println("Enter dr Specialization");
+				String Specialization = sc.nextLine();
+				drOps.searchBySpecialization(Specialization);
+				break;
 			default:
 				System.out.println("Invalid option");
 			}
