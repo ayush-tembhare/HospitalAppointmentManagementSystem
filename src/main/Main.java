@@ -221,7 +221,17 @@ public class Main {
 			default:
 				System.out.println("Invalid choice. Please enter a number between 1 and 11.");
 			}
+			if (running) {
+				System.out.print("\nEnter 0 to End the Application or 1 to Continue: ");
+				int nextOp = sc.nextInt();
+				if (nextOp == 0) {
+					System.out.println("Thank you for using City Care Hospital Management System. Goodbye!");
+					running = false;
+				}
+			}
+
 		}
+
 		sc.close();
 	}
 
