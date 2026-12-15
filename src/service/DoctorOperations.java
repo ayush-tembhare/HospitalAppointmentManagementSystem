@@ -40,28 +40,15 @@ public class DoctorOperations {
 		}
 	}
 
-	public void searchByDrId(int id) {
-		boolean isEmpty = true;
-		boolean isFound = false;
-		if (doctors != null) {
-			for (int i = 0; i < doctors.length; i++) {
-				if (doctors[i] != null) {
-					isEmpty = false;
-					if (doctors[i].getDoctorID() == id) {
-						doctors[i].displayDetails();
-						isFound = true;
-						break;
-					}
-				}
+	public Doctor searchByDrId(int id) {
+		for (int i = 0; i < doctorCount; i++) {
+			if (doctors[i].getDoctorID() == id) {
+				doctors[i].displayDetails();
+				return doctors[i];
 			}
-			if (isEmpty) {
-				System.out.println("Doctor list is empty");
-			}
-			if (!isFound) {
-				System.out.println("No result found");
-			}
-
 		}
+		System.out.println("No doctor found with ID: " + id);
+		return null;
 	}
 
 	public void displayAllDoctors() {
