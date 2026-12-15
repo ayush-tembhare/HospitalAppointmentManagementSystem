@@ -8,15 +8,17 @@ public class Appointment {
 	private Doctor doctor;
 	private String date;
 	private String timeSlot;
+	private String reasonForVisit;
 	private String status;
 
-	public Appointment(Patient patient, Doctor doctor, String date, String timeSlot) {
+	public Appointment(Patient patient, Doctor doctor, String date, String timeSlot, String reasonForVisit) {
 		this.appointmentId = idCounter++;
 		this.patient = patient;
 		this.doctor = doctor;
 		this.date = date;
 		this.timeSlot = timeSlot;
-		this.status = "Booked";
+		this.reasonForVisit = reasonForVisit;
+		this.status = "BOOKED";
 	}
 
 	public static int getIdCounter() {
@@ -59,6 +61,14 @@ public class Appointment {
 		this.timeSlot = timeSlot;
 	}
 
+	public String getReasonForVisit() {
+		return reasonForVisit;
+	}
+
+	public void setReasonForVisit(String reasonForVisit) {
+		this.reasonForVisit = reasonForVisit;
+	}
+
 	public String getStatus() {
 		return status;
 	}
@@ -68,8 +78,27 @@ public class Appointment {
 	}
 
 	public void displayAppointmentDetails() {
-		System.out.println("Appointment ID: " + appointmentId + " | Patient: " + patient.getName() + " (ID: "
+		System.out.println("Appointment ID: A" + appointmentId + " | Patient: " + patient.getName() + " (ID: "
 				+ patient.getPatientID() + ")" + " | Doctor: " + doctor.getName() + " (" + doctor.getSpecialization()
-				+ ")" + " | Date: " + date + " | Time: " + timeSlot + " | Status: " + status);
+				+ ")" + " | Date: " + date + " | Time: " + timeSlot + " | Reason: " + reasonForVisit + " | Status: "
+				+ status);
+	}
+
+	public void printReceipt() {
+		System.out.println("\n=========================================");
+		System.out.println("           CITY CARE HOSPITAL            ");
+		System.out.println("    APPOINTMENT CONFIRMATION RECEIPT     ");
+		System.out.println("=========================================");
+		System.out.println("Appointment ID   : A" + appointmentId);
+		System.out.println("Patient Name     : " + patient.getName());
+		System.out.println("Patient ID       : " + patient.getPatientID());
+		System.out.println("Doctor Name      : " + doctor.getName());
+		System.out.println("Specialization   : " + doctor.getSpecialization());
+		System.out.println("Appointment Date : " + date);
+		System.out.println("Appointment Time : " + timeSlot);
+		System.out.println("Reason for Visit : " + reasonForVisit);
+		System.out.println("Consultation Fee : Rs." + doctor.getFees());
+		System.out.println("Status           : " + status);
+		System.out.println("=========================================\n");
 	}
 }
